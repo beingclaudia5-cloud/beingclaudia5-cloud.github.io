@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudia's App Hub</title>
+<style>
+body { background: #1a1a2e; color: white; font-family: sans-serif; padding: 20px; text-align: center; }
+h1 { color: #ff6b9d; }
+.card { background: #16213e; padding: 20px; border-radius: 15px; margin: 15px 0; }
+input { padding: 12px; border-radius: 10px; border: none; width: 80%; margin: 5px; }
+button { background: #ff6b9d; color: white; border: none; padding: 12px 20px; border-radius: 10px; font-weight: bold; margin: 5px; }
+</style>
+</head>
+<body>
+<h1>👋 Hi, I'm Claudia!</h1>
+<p>Aspiring Python Developer | Tembisa, SA 🇿🇦</p>
+<p>My projects, all in ONE app!</p>
+
+<div class="card">
+<h2>🧮 Calculator</h2>
+<input id="n1" type="number" placeholder="First number">
+<input id="n2" type="number" placeholder="Second number"><br>
+<button onclick="calc()">Add Numbers</button>
+<p id="calcResult"></p>
+</div>
+
+<div class="card">
+<h2>✅ To-Do List</h2>
+<input id="task" placeholder="New task...">
+<button onclick="addTask()">Add</button>
+<div id="todoList"></div>
+</div>
+
+<div class="card">
+<h2>🔑 Password Generator</h2>
+<button onclick="genPass()">Generate Password</button>
+<p id="passResult"></p>
+</div>
+
+<p>Built by Claudia 💖 | github.com/beingclaudiaxo</p>
+
+<script>
+function calc() {
+  let a = Number(document.getElementById('n1').value);
+  let b = Number(document.getElementById('n2').value);
+  document.getElementById('calcResult').innerText = "Result: " + (a+b);
+}
+function addTask() {
+  let t = document.getElementById('task').value;
+  if(t) {
+    let p = document.createElement('p');
+    p.innerText = "✅ " + t;
+    document.getElementById('todoList').appendChild(p);
+    document.getElementById('task').value = "";
+  }
+}
+function genPass() {
+  let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#";
+  let pw = "";
+  for(let i=0;i<12;i++) pw += chars[Math.floor(Math.random()*chars.length)];
+  document.getElementById('passResult').innerText = "🔑 " + pw;
+}
+</script>
+</body>
+</html>
